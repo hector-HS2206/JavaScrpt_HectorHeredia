@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header-section">
+            <h1>✈️ Travel Dashboard</h1>
+            <p class="subtitle">Informació en temps real per al teu viatge</p>
+            
+            <select id="city-selector" class="modern-select">
+                <option value="" disabled selected>🌍 Selecciona una destinació...</option>
+                <option value="barcelona">Barcelona</option>
+                <option value="london">London</option>
+                <option value="paris">Paris</option>
+                <option value="new_york">New York</option>
+                <option value="tokyo">Tokyo</option>
+            </select>
+        </header>
+
+        <main id="dashboard" class="hidden">
+            <section class="card feature-card">
+                <div class="card-header">
+                    <h2 id="summary-city">Ciutat</h2>
+                    <span id="summary-country" class="badge">País</span>
+                </div>
+                <div class="summary-details">
+                    <div class="detail-item">
+                        <span class="icon">🌡️</span>
+                        <div>
+                            <p class="label">Temperatura</p>
+                            <p class="value"><span id="summary-temp">--</span>°C</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <span class="icon">💵</span>
+                        <div>
+                            <p class="label">Moneda</p>
+                            <p class="value" id="summary-currency">--</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="message-box">
+                    <p id="travel-message" class="message">Carregant recomanacions...</p>
+                </div>
+            </section>
+
+            <div class="widgets-grid">
+                <section class="card">
+                    <h3>⛅ Meteorologia</h3>
+                    <div class="weather-content">
+                        <p class="temp-big"><span id="weather-temp">--</span>°C</p>
+                        <p id="weather-rain-prob" class="rain-prob">Probabilitat de pluja: --</p>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h3>💱 Conversor EUR</h3>
+                    <div class="converter-group">
+                        <input type="number" id="eur-input" placeholder="Euros €" min="0">
+                        <button id="convert-btn">Canviar</button>
+                    </div>
+                    <div class="result-box">
+                        <p id="conversion-result">Selecciona una quantitat.</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
